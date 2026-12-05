@@ -40,13 +40,13 @@ So if a clearly best move exists in one equilibrium, every equilibrium that can 
 *Proof (computer-verified).*
 
 1. Both profiles were checked with an exact best-response computation over every possible deal. No approximation or sampling was involved.
-2. Every player's exact gain from deviating is 0 to float precision. So both are equilibria.
+2. Every player's best-response gain is exactly 0: computed by the solver, then confirmed in exact rational arithmetic by an independent engine (`experiments/exact_verify.py`). So both are equilibria.
 3. The values differ: E0 gives 0.667489 0.202229 0.110022 0.020260, and E1 gives 0.657294 0.207251 0.115195 0.020260.
 4. At seat 1's first decision holding [8H 6D 7D] after 7H, the two profiles have different unique maximisers of Q*. Clearly-best conflicts make up about 2% of decision mass.
 
-See EXPERIMENT_LOG.md, entry 2026-11-27. ∎
+∎
 
-At 16 cards there are two profiles, each within 1.5e-4 of equilibrium (exact NashConv), with different clearly-best moves on 0.9% of decision mass at a margin of at least 1 point. The 1-point margin is about 60 times the exploitability.
+At 16 cards the main DCFR solve reaches an exploitability of 4.4e-5 (see the README). For this comparison there are two profiles, each within 1.5e-4 of equilibrium (exact NashConv), with different clearly-best moves on 0.9% of decision mass at a margin of at least 1 point. The 1-point margin is about 60 times the exploitability.
 
 ## Proposition 3: where multiplicity comes from with three or more players
 
@@ -92,4 +92,4 @@ The catch for real Sevens is that "cannot win" depends on the state. A seat can 
 | Imperfect information alone never makes the best move ambiguous (two players) | **Proved** (Theorem 1) |
 | In 4-player Sevens the best move is always unique | **False** (Theorem 2, exact counterexample) |
 | Kingmaking is enough to break uniqueness, and it does in Sevens | **Proved** (Prop. 3a, Theorem 2) |
-| Outside kingmaking spots the best move is unique | **Open**. Not provable in general (Prop. 3b). Evidence for it: with every indifferent player's play pinned, all 8 restarts on 12 cards returned to the same equilibrium. On 16 cards, a broad push on 14% of play snapped back too (clear-move conflicts 0.03% against 0.9% from kingmaking). See EXPERIMENT_LOG 2026-12-02/03. |
+| Outside kingmaking spots the best move is unique | **Open**. Not provable in general (Prop. 3b). Evidence for it: with every indifferent player's play pinned, all 8 restarts on 12 cards returned to the same equilibrium. On 16 cards, a broad push on 14% of play snapped back too (clear-move conflicts 0.03% against 0.9% from kingmaking). |
