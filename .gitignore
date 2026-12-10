@@ -1,5 +1,7 @@
-# Docs are kept locally, not in the repo
+# Docs are kept locally, not in the repo, except the README and the proofs
 *.md
+!README.md
+!EQUILIBRIUM_PROOFS.md
 
 # Generated reports and cluster artifacts
 full_game_reports/
